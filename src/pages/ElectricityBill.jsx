@@ -29,6 +29,9 @@ export default function ElectricityBill() {
     const total = consumption * rate;
     const usageType = total >= 5000 ? "danger" : "success";
     const usageText = total >= 5000 ? "High Electricity Usage" : "Normal Electricity Usage";
+    const usageNote = total >= 5000
+      ? "Consider reducing your consumption."
+      : "Usage is within the normal range.";
 
     setResult({
       name,
@@ -37,6 +40,7 @@ export default function ElectricityBill() {
       total,
       usageType,
       usageText,
+      usageNote,
     });
   };
 
@@ -67,7 +71,7 @@ export default function ElectricityBill() {
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="e.g. Dela Cruz household"
+            placeholder="Enter customer name"
           />
         </div>
 
@@ -78,7 +82,7 @@ export default function ElectricityBill() {
             type="number"
             value={kwh}
             onChange={(e) => setKwh(e.target.value)}
-            placeholder="e.g. 220"
+            placeholder="Enter consumption in kWh"
           />
           {result?.error && <p className="field-hint">{result.error}</p>}
         </div>
@@ -90,28 +94,34 @@ export default function ElectricityBill() {
       </form>
 
       {result && !result.error && (
-        <div className="result">
-          <p className="result-label">RESULT</p>
-          <dl className="result-grid">
-            <div className="result-item">
-              <dt>Customer Name</dt>
-              <dd>{result.name || "—"}</dd>
-            </div>
-            <div className="result-item">
-              <dt>Consumption</dt>
-              <dd>{result.consumption} kWh</dd>
-            </div>
-            <div className="result-item">
-              <dt>Rate Applied</dt>
-              <dd>₱{result.rate} / kWh</dd>
-            </div>
-            <div className="result-item">
-              <dt>Total Bill</dt>
-              <dd>₱{result.total.toLocaleString()}</dd>
-            </div>
-          </dl>
-          <span className={`status-pill ${result.usageType}`}>{result.usageText}</span>
-        </div>
+        <>
+          <div className="result">
+            <p className="result-label">RESULT</p>
+            <dl className="result-grid">
+              <div className="result-item">
+                <dt>Customer Name</dt>
+                <dd>{result.name || "—"}</dd>
+              </div>
+              <div className="result-item">
+                <dt>Consumption</dt>
+                <dd>{result.consumption} kWh</dd>
+              </div>
+              <div className="result-item">
+                <dt>Rate Applied</dt>
+                <dd>₱{result.rate} / kWh</dd>
+              </div>
+              <div className="result-item">
+                <dt>Total Bill</dt>
+                <dd>₱{result.total.toLocaleString()}</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div className={`status-box ${result.usageType}`}>
+            <p className="status-box-title">{result.usageText}</p>
+            <p className="status-box-text">{result.usageNote}</p>
+          </div>
+        </>
       )}
     </div>
   );

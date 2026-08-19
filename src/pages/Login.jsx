@@ -13,15 +13,27 @@ export default function Login() {
     e.preventDefault();
 
     if (username.trim() === "" || password.trim() === "") {
-      setMessage({ type: "danger", text: "Please enter username and password." });
+      setMessage({
+        type: "danger",
+        title: "Missing Information",
+        text: "Please enter username and password.",
+      });
       return;
     }
 
     if (username === VALID_USERNAME && password === VALID_PASSWORD) {
-      setMessage({ type: "success", text: "Login successful!" });
+      setMessage({
+        type: "success",
+        title: "Login Successful",
+        text: `Welcome back, ${username}!`,
+      });
       setLoggedIn(true);
     } else {
-      setMessage({ type: "danger", text: "Invalid username or password." });
+      setMessage({
+        type: "danger",
+        title: "Login Failed",
+        text: "Invalid username or password.",
+      });
     }
   };
 
@@ -73,23 +85,25 @@ export default function Login() {
           <div className="btn-row">
             <button type="submit" className="btn btn-primary">Login</button>
           </div>
+
+          {message && (
+            <div className={`status-box ${message.type}`}>
+              <p className="status-box-title">{message.title}</p>
+              <p className="status-box-text">{message.text}</p>
+            </div>
+          )}
         </form>
       ) : (
-        <div className="result">
-          <p className="result-label">RESULT</p>
-          <p style={{ fontSize: 15, marginBottom: 14 }}>
-            Welcome back, <strong>{username}</strong>!
-          </p>
-          <div className="btn-row" style={{ marginTop: 0 }}>
+        <div>
+          {message && (
+            <div className={`status-box ${message.type}`}>
+              <p className="status-box-title">{message.title}</p>
+              <p className="status-box-text">{message.text}</p>
+            </div>
+          )}
+          <div className="btn-row">
             <button className="btn btn-ghost" onClick={handleLogout}>Logout</button>
           </div>
-        </div>
-      )}
-
-      {message && (
-        <div className="result">
-          {!loggedIn && <p className="result-label">STATUS</p>}
-          <span className={`status-pill ${message.type}`}>{message.text}</span>
         </div>
       )}
     </div>

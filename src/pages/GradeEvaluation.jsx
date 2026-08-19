@@ -22,25 +22,31 @@ export default function GradeEvaluation() {
 
     let remark = "";
     let type = "neutral";
+    let note = "";
 
     if (numericScore >= 90) {
       remark = "Excellent";
       type = "success";
+      note = "Outstanding performance!";
     } else if (numericScore >= 85) {
       remark = "Very Good";
       type = "success";
+      note = "Great work — keep it up!";
     } else if (numericScore >= 80) {
       remark = "Good";
       type = "success";
+      note = "Solid result.";
     } else if (numericScore >= 75) {
       remark = "Passed";
       type = "warn";
+      note = "You passed — room to grow.";
     } else {
       remark = "Failed";
       type = "danger";
+      note = "Needs improvement — try again.";
     }
 
-    setResult({ remark, type, name, score: numericScore });
+    setResult({ remark, type, note, name, score: numericScore });
   };
 
   const clear = () => {
@@ -70,7 +76,7 @@ export default function GradeEvaluation() {
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="e.g. Jamie Cruz"
+            placeholder="Enter student name"
           />
         </div>
 
@@ -81,7 +87,7 @@ export default function GradeEvaluation() {
             type="number"
             value={score}
             onChange={(e) => setScore(e.target.value)}
-            placeholder="0 – 100"
+            placeholder="Enter score (0-100)"
           />
           {result?.error && <p className="field-hint">{result.error}</p>}
         </div>
@@ -93,20 +99,26 @@ export default function GradeEvaluation() {
       </form>
 
       {result && !result.error && (
-        <div className="result">
-          <p className="result-label">RESULT</p>
-          <dl className="result-grid">
-            <div className="result-item">
-              <dt>Student Name</dt>
-              <dd>{result.name || "—"}</dd>
-            </div>
-            <div className="result-item">
-              <dt>Score</dt>
-              <dd>{result.score}</dd>
-            </div>
-          </dl>
-          <span className={`status-pill ${result.type}`}>{result.remark}</span>
-        </div>
+        <>
+          <div className="result">
+            <p className="result-label">RESULT</p>
+            <dl className="result-grid">
+              <div className="result-item">
+                <dt>Student Name</dt>
+                <dd>{result.name || "—"}</dd>
+              </div>
+              <div className="result-item">
+                <dt>Score</dt>
+                <dd>{result.score}</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div className={`status-box ${result.type}`}>
+            <p className="status-box-title">Remarks: {result.remark}</p>
+            <p className="status-box-text">{result.note}</p>
+          </div>
+        </>
       )}
     </div>
   );

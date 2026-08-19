@@ -25,15 +25,15 @@ export default function AttendanceChecker() {
     if (value <= 8) {
       status = "On Time";
       type = "success";
-      followup = "Status: On Time – Good job!";
+      followup = "Good job!";
     } else if (value <= 8.5) {
       status = "Late";
       type = "warn";
-      followup = "Status: Late – Please be on time tomorrow.";
+      followup = "Please be on time tomorrow.";
     } else {
       status = "Very Late";
       type = "danger";
-      followup = "Status: Very Late – Report to your supervisor.";
+      followup = "Report to your supervisor.";
     }
 
     setResult({ name, timeIn: value, status, type, followup });
@@ -67,7 +67,7 @@ export default function AttendanceChecker() {
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="e.g. Sam Reyes"
+            placeholder="Enter employee name"
           />
         </div>
 
@@ -79,7 +79,7 @@ export default function AttendanceChecker() {
             step="0.1"
             value={timeIn}
             onChange={(e) => setTimeIn(e.target.value)}
-            placeholder="e.g. 8.5"
+            placeholder="e.g. 8.5 = 8:30 AM"
           />
           {result?.error && <p className="field-hint">{result.error}</p>}
         </div>
@@ -91,21 +91,26 @@ export default function AttendanceChecker() {
       </form>
 
       {result && !result.error && (
-        <div className="result">
-          <p className="result-label">RESULT</p>
-          <dl className="result-grid">
-            <div className="result-item">
-              <dt>Employee Name</dt>
-              <dd>{result.name || "—"}</dd>
-            </div>
-            <div className="result-item">
-              <dt>Time In</dt>
-              <dd>{result.timeIn}</dd>
-            </div>
-          </dl>
-          <span className={`status-pill ${result.type}`}>{result.status}</span>
-          <p className="followup">{result.followup}</p>
-        </div>
+        <>
+          <div className="result">
+            <p className="result-label">RESULT</p>
+            <dl className="result-grid">
+              <div className="result-item">
+                <dt>Employee Name</dt>
+                <dd>{result.name || "—"}</dd>
+              </div>
+              <div className="result-item">
+                <dt>Time In</dt>
+                <dd>{result.timeIn}</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div className={`status-box ${result.type}`}>
+            <p className="status-box-title">Attendance Status: {result.status}</p>
+            <p className="status-box-text">{result.followup}</p>
+          </div>
+        </>
       )}
     </div>
   );

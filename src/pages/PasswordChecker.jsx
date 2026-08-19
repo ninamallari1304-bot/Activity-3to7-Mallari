@@ -30,9 +30,9 @@ export default function PasswordChecker() {
   };
 
   const labels = {
-    weak: { text: "Weak Password", type: "danger" },
-    medium: { text: "Medium Password", type: "warn" },
-    strong: { text: "Strong Password", type: "success" },
+    weak: { label: "Weak", type: "danger", note: "Create a stronger password." },
+    medium: { label: "Medium", type: "warn", note: "Create a stronger password." },
+    strong: { label: "Strong", type: "success", note: "You can use this password." },
   };
 
   return (
@@ -56,9 +56,12 @@ export default function PasswordChecker() {
             type="text"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            placeholder="Type a password"
+            placeholder="Enter password"
           />
           {result?.error && <p className="field-hint">{result.error}</p>}
+          {!result?.error && (
+            <p className="field-count">Character count: {password.length}</p>
+          )}
         </div>
 
         <div className="btn-row">
@@ -68,23 +71,9 @@ export default function PasswordChecker() {
       </form>
 
       {result && !result.error && (
-        <div className="result">
-          <p className="result-label">RESULT</p>
-          <span className={`status-pill ${labels[result.level].type}`}>
-            {labels[result.level].text}
-          </span>
-
-          <div className="strength-meter">
-            <div className={`strength-bar ${result.level === "weak" || result.level === "medium" || result.level === "strong" ? "on weak" : ""}`}></div>
-            <div className={`strength-bar ${result.level === "medium" || result.level === "strong" ? "on medium" : ""}`}></div>
-            <div className={`strength-bar ${result.level === "strong" ? "on strong" : ""}`}></div>
-          </div>
-
-          <p className="followup">
-            {result.level === "strong"
-              ? "Status: Strong – You can use this password."
-              : "Status: Weak – Create a stronger password."}
-          </p>
+        <div className={`status-box ${labels[result.level].type}`}>
+          <p className="status-box-title">Password Status: {labels[result.level].label}</p>
+          <p className="status-box-text">{labels[result.level].note}</p>
         </div>
       )}
     </div>
